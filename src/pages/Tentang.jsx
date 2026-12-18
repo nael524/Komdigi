@@ -2,8 +2,8 @@ import { useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import '../styles/Tentang.css'
-import logoUstb from '../logos/ST BHINNEKA.png'
-import logoYpsim from '../logos/yayasan.png'
+import logoUstb from '../Logos/ST Bhinneka.png'
+import logoYpsim from '../Logos/Yayasan.png'
 import komdigiLogo from '../Logos/KOMDIGI LOGO.png'
 import fotobareng from '../Foto/kerja.png'
 import dini from '../Foto/Dini Dayana.png'
@@ -446,8 +446,8 @@ function Tentang({ onNavigatePortal, onBackToDashboard }) {
                   alt="KOMDIGI CreativeHub"
                   style={{
                     height: '150px',
-                    marginTop:'15px',
-                    position :'absolute',
+                    marginTop: '15px',
+                    position: 'absolute',
                     width: 'auto',
                     maxWidth: '100%',
                     objectFit: 'contain',

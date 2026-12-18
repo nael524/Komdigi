@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import '../styles/Admin.css'
-import logoUstb from '../logos/ST Bhinneka.png'
-import logoYpsim from '../logos/Yayasan.png'
-import logoKomdigi from '../logos/KOMDIGI LOGO.png'
+// BENAR
+import logoUstb from '../Logos/ST Bhinneka.png'
+import logoYpsim from '../Logos/Yayasan.png'
+import logoKomdigi from '../Logos/KOMDIGI LOGO.png'
 import { supabase } from '../lib/supabaseClient'
 import ContentPlanUniv from './ContentPlanUniv'
 import ContentPlanYayasan from './ContentPlanYayasan'
