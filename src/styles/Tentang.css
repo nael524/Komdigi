@@ -1,0 +1,1407 @@
+/* =========================================================
+   KOMDIGI CreativeHub — TENTANG.CSS
+   Palet: Midnight Indigo, Royal Sapphire, Warm Coral & Amber
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ttg-font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ttg-midnight: #0b0f29;
+  --ttg-indigo-deep: #151b46;
+  --ttg-indigo: #4338ca;
+  --ttg-violet: #6366f1;
+  --ttg-coral: #f43f5e;
+  --ttg-coral-warm: #fb7185;
+  --ttg-amber: #f59e0b;
+  --ttg-amber-soft: #fde68a;
+  --ttg-surface: #f7f7fb;
+  --ttg-text: #0f132e;
+  --ttg-text-muted: #5b617a;
+}
+
+.ttg-page,
+.ttg-page *,
+.ttg-page *::before,
+.ttg-page *::after {
+  box-sizing: border-box;
+  font-family: var(--ttg-font);
+}
+
+.ttg-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: var(--ttg-text);
+  overflow-x: clip;
+}
+
+.ttg-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 34px);
+}
+
+/* =========================================================
+   1. CURVED 3D SHOWCASE HERO (MIDNIGHT INDIGO + CORAL ACCENT)
+   ========================================================= */
+.ttg-hero-wrapper {
+  padding: clamp(12px, 2vw, 22px) clamp(12px, 2.4vw, 26px) 0;
+  background: #ffffff;
+}
+
+.ttg-hero-canvas {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(26px, 3.6vw, 40px);
+  padding: clamp(44px, 6.5vw, 76px) 0 clamp(38px, 5vw, 56px);
+  background: linear-gradient(
+    148deg,
+    #090c22 0%,
+    #181e52 42%,
+    #080568 78%,
+    #13049b 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 30px 70px -24px rgba(15, 19, 46, 0.45);
+}
+
+/* Lapisan Cahaya Aurora Atmosferik */
+.ttg-hero-aurora-1 {
+  position: absolute;
+  top: -120px;
+  left: 14%;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.42) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.ttg-hero-aurora-2 {
+  position: absolute;
+  bottom: -140px;
+  right: 8%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.34) 0%, transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.ttg-hero-aurora-3 {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 78%;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(251, 191, 36, 0.22) 0%,
+    rgba(129, 140, 248, 0.14) 50%,
+    transparent 75%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.ttg-hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 90%);
+  pointer-events: none;
+}
+
+.ttg-hero-header {
+  position: relative;
+  z-index: 3;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.ttg-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fde68a;
+  margin-bottom: 18px;
+}
+
+.ttg-hero-badge img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.ttg-hero-title {
+  margin: 0;
+  font-size: clamp(2.05rem, 4.8vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ttg-hero-title span {
+  display: block;
+  font-weight: 500;
+  background: linear-gradient(95deg, #ffffff 0%, #c7d2fe 52%, #fda4af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ttg-hero-subtitle {
+  margin: 16px auto 28px;
+  max-width: 580px;
+  font-size: clamp(0.86rem, 1.35vw, 0.98rem);
+  line-height: 1.65;
+  color: rgba(224, 231, 255, 0.85);
+}
+
+.ttg-hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ttg-btn-glass-secondary {
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(12px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ttg-btn-glass-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.ttg-btn-coral-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px 7px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #190ebb 0%, #f43f5e 52%, #110a6b 100%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -8px rgba(244, 63, 94, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ttg-btn-coral-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -8px rgba(244, 63, 94, 0.7);
+}
+
+.ttg-btn-circle-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0b0f29;
+  color: #ffffff;
+}
+
+/* =========================================================
+   7 KARTU MELENGKUNG 3D PERSPEKTIF (CURVED CAROUSEL)
+   ========================================================= */
+.ttg-curved-stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: clamp(34px, 5vw, 52px) auto 28px;
+  padding: 16px 24px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.ttg-3d-card {
+  position: relative;
+  flex: 0 0 176px;
+  height: 220px;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: center center;
+  /* Efek lengkungan 3D berdasarkan --offset (-3 s/d +3) */
+  transform:
+    translateY(calc(var(--offset) * var(--offset) * -7px))
+    rotateY(calc(var(--offset) * -9deg))
+    scale(calc(1 + (var(--offset) * var(--offset) * 0.028)));
+  box-shadow:
+    0 24px 44px -16px rgba(5, 7, 22, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+}
+
+.ttg-3d-card:hover,
+.ttg-3d-card.is-selected {
+  transform:
+    translateY(calc(var(--offset) * var(--offset) * -7px - 10px))
+    rotateY(0deg)
+    scale(1.06);
+  z-index: 6;
+  box-shadow:
+    0 30px 56px -14px rgba(5, 7, 22, 0.72),
+    0 0 0 2px #fda4af;
+}
+
+.ttg-3d-card.is-light {
+  background: linear-gradient(155deg, #ffffff 0%, #f1f5ff 100%);
+  color: var(--ttg-text);
+}
+
+.ttg-3d-card.is-dark {
+  background: linear-gradient(155deg, #0b0f29 0%, #1e1b4b 100%);
+  color: #ffffff;
+}
+
+.ttg-3d-card.is-indigo {
+  background: linear-gradient(155deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+}
+
+.ttg-3d-inner {
+  height: 100%;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ttg-3d-inner.is-centered {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.ttg-3d-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.ttg-3d-eyebrow.is-gold {
+  color: #fde68a;
+  opacity: 1;
+}
+
+.ttg-3d-big-num {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 65%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ttg-3d-card-heading {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.ttg-3d-caption {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+.ttg-3d-manifesto-text {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #e0e7ff;
+}
+
+.ttg-3d-mini-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ttg-3d-mini-logos img {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 7px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.ttg-3d-plus-orb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+/* Mini Bar Chart di Kartu 3D */
+.ttg-3d-mini-bars {
+  height: 68px;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding-top: 8px;
+}
+
+.ttg-3d-mini-bars span {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #4f46e5 0%, #a5b4fc 100%);
+}
+
+.ttg-3d-mini-bars span:nth-child(even) {
+  background: linear-gradient(180deg, #f43f5e 0%, #fda4af 100%);
+}
+
+/* Kartu Profil Foto di dalam Lengkungan 3D */
+.ttg-3d-profile-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ttg-3d-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ttg-3d-photo-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(11, 15, 41, 0.88) 100%
+  );
+  color: #ffffff;
+}
+
+.ttg-3d-role-pill {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.9);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+
+.ttg-3d-photo-overlay strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ttg-3d-photo-overlay span:last-child {
+  font-size: 0.66rem;
+  color: rgba(224, 231, 255, 0.85);
+}
+
+.ttg-hero-trust-strip {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.ttg-hero-trust-strip p {
+  margin: 0 0 4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(224, 231, 255, 0.85);
+}
+
+.ttg-trust-stars {
+  display: inline-flex;
+  gap: 4px;
+  color: #fbbf24;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   2. ECOSYSTEM MARQUEE TICKER
+   ========================================================= */
+.ttg-marquee-bar {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 19, 46, 0.07);
+}
+
+.ttg-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: ttgMarqueeScroll 34s linear infinite;
+}
+
+.ttg-marquee-bar:hover .ttg-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ttgMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ttg-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ttg-text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.ttg-marquee-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #f43f5e);
+}
+
+.ttg-marquee-badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--ttg-indigo);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   3. EDITORIAL STATEMENT + 3-COLUMN BENTO GRID
+   ========================================================= */
+.ttg-bento-section {
+  padding: clamp(54px, 8vw, 96px) 0;
+  background:
+    radial-gradient(circle at 12% 25%, rgba(99, 102, 241, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 88% 75%, rgba(244, 63, 94, 0.05) 0%, transparent 45%),
+    #ffffff;
+}
+
+.ttg-editorial-head {
+  max-width: 820px;
+  margin: 0 auto clamp(36px, 5.5vw, 56px);
+  text-align: center;
+}
+
+.ttg-section-dot-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ttg-indigo);
+  margin-bottom: 14px;
+}
+
+.ttg-section-dot-kicker.is-light {
+  color: #fde68a;
+}
+
+.ttg-editorial-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.028em;
+  color: var(--ttg-text);
+}
+
+.ttg-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: clamp(36px, 4.2vw, 48px);
+  height: clamp(36px, 4.2vw, 48px);
+  padding: 6px;
+  margin: 0 3px;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px -6px rgba(15, 19, 46, 0.25);
+  transform: translateY(-3px);
+}
+
+.ttg-inline-pill.is-indigo {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  border: 2px solid #4f46e5;
+}
+
+.ttg-inline-pill.is-coral {
+  background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+  border: 2px solid #f43f5e;
+}
+
+.ttg-inline-pill img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Bento Grid 3 Kolom */
+.ttg-bento-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  gap: clamp(16px, 2.4vw, 24px);
+  align-items: stretch;
+}
+
+.ttg-bento-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.ttg-bento-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Kolom 1: Kartu Foto Tim & Angka Utama */
+.ttg-bento-portrait-card {
+  min-height: 360px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #151b46;
+  box-shadow: 0 22px 46px -18px rgba(21, 27, 70, 0.32);
+}
+
+.ttg-portrait-bg-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ttg-portrait-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ttg-portrait-gradient-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 41, 0.45) 0%,
+    rgba(21, 27, 70, 0.25) 45%,
+    rgba(11, 15, 41, 0.72) 100%
+  );
+}
+
+.ttg-portrait-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ttg-portrait-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ttg-midnight);
+}
+
+.ttg-portrait-brand-chip img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.ttg-portrait-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  color: var(--ttg-indigo);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.ttg-portrait-floating-box {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px;
+  border-radius: 20px;
+  
+  
+}
+
+.ttg-bento-big-stat {
+  display: block;
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+color: white;
+  margin-bottom: 6px;
+}
+
+.ttg-bento-stat-desc {
+  margin: 0;
+  color: white;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  
+}
+
+/* Kolom 2: Kartu Komitmen 100% + Stacked Profile Avatars */
+.ttg-bento-team-card {
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(155deg, #f8f9fe 0%, #f1f3fb 100%);
+  border: 1px solid rgba(15, 19, 46, 0.07);
+}
+
+.ttg-bento-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ttg-text-muted);
+  margin-bottom: 6px;
+}
+
+.ttg-bento-label.is-dark {
+  color: rgba(15, 19, 46, 0.75);
+}
+
+.ttg-bento-hero-num {
+  display: block;
+  font-size: clamp(2.4rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--ttg-midnight);
+}
+
+.ttg-avatar-stack-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ttg-stack-avatar-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+  margin-left: -10px;
+  box-shadow: 0 6px 14px rgba(15, 19, 46, 0.14);
+  transition: transform 0.25s ease, border-color 0.25s ease, z-index 0s;
+}
+
+.ttg-stack-avatar-btn:first-child {
+  margin-left: 0;
+}
+
+.ttg-stack-avatar-btn:hover,
+.ttg-stack-avatar-btn.is-focused {
+  transform: translateY(-4px) scale(1.1);
+  border-color: var(--ttg-coral);
+  z-index: 4;
+}
+
+.ttg-stack-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ttg-avatar-more-pill {
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: var(--ttg-indigo);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.ttg-active-member-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ttg-member-name-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ttg-indigo);
+}
+
+.ttg-member-role-sub {
+  font-size: 0.72rem;
+  color: var(--ttg-text-muted);
+}
+
+.ttg-bento-quote {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ttg-text);
+  font-weight: 500;
+}
+
+/* Kolom 3: Stack 2 Kartu (Warm Coral/Peach & Midnight Indigo) */
+.ttg-bento-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vw, 24px);
+}
+
+.ttg-bento-accent-card {
+  flex: 1;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #ffe4e6 0%, #fed7aa 55%, #fde68a 100%);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+.ttg-bento-accent-desc {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #3b1d2a;
+  font-weight: 500;
+}
+
+.ttg-bento-dark-card {
+  padding: 24px;
+  background: linear-gradient(135deg, #0b0f29 0%, #1e1b4b 100%);
+  color: #ffffff;
+}
+
+.ttg-dark-card-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.ttg-dark-card-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(224, 231, 255, 0.8);
+}
+
+.ttg-dark-card-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fda4af;
+}
+
+.ttg-dark-card-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(199, 210, 254, 0.78);
+}
+
+/* =========================================================
+   4. CREATIVE SQUAD DIRECTORY (PROFIL TIM LENGKAP)
+   ========================================================= */
+.ttg-squad-section {
+  padding: clamp(48px, 7vw, 84px) 0;
+  background: #f8f9fe;
+  border-top: 1px solid rgba(15, 19, 46, 0.06);
+}
+
+.ttg-squad-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: clamp(28px, 4.5vw, 44px);
+}
+
+.ttg-squad-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ttg-midnight);
+}
+
+.ttg-squad-desc {
+  margin: 0;
+  top: 20px;
+  position: relative;
+  max-width: 440px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ttg-text-muted);
+}
+
+.ttg-squad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ttg-squad-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(15, 19, 46, 0.07);
+  box-shadow: 0 14px 32px -16px rgba(15, 19, 46, 0.12);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.ttg-squad-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px -16px rgba(15, 19, 46, 0.2);
+}
+
+.ttg-squad-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.ttg-squad-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.ttg-squad-card:hover .ttg-squad-photo {
+  transform: scale(1.05);
+}
+ 
+
+.ttg-squad-body {
+  padding: 18px 18px 20px;
+}
+
+.ttg-squad-name {
+  margin: 0 0 3px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ttg-midnight);
+}
+
+.ttg-squad-role {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--member-accent, var(--ttg-indigo));
+  margin-bottom: 10px;
+}
+
+.ttg-squad-bio {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--ttg-text-muted);
+}
+
+/* =========================================================
+   5. PILAR KERJA & CTA PORTAL
+   ========================================================= */
+.ttg-pillars-section {
+  padding: clamp(48px, 7vw, 84px) 0;
+  background: #ffffff;
+}
+
+.ttg-pillars-box {
+  padding: clamp(28px, 4.5vw, 52px);
+  border-radius: 32px;
+  background: linear-gradient(140deg, #0b0f29 0%, #191f56 60%, #2e1065 100%);
+  color: #ffffff;
+}
+
+.ttg-pillars-header {
+  max-width: 620px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.ttg-pillars-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.ttg-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.ttg-pillar-item {
+  padding: 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ttg-pillar-num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fda4af;
+  margin-bottom: 10px;
+}
+
+.ttg-pillar-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.ttg-pillar-item p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.6;
+  color: rgba(224, 231, 255, 0.82);
+}
+
+.ttg-pillars-cta-bar {
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.ttg-pillars-cta-text strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 3px;
+}
+
+.ttg-pillars-cta-text span {
+  font-size: 0.82rem;
+  color: rgba(224, 231, 255, 0.8);
+}
+
+.ttg-pillars-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ttg-portal-pill-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.ttg-portal-pill-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ttg-portal-pill-btn.is-ypsim {
+  background: #ffffff;
+  color: var(--ttg-midnight);
+}
+
+.ttg-portal-pill-btn.is-ustb {
+  background: linear-gradient(135deg, #fb7185 0%, #f59e0b 100%);
+  color: #ffffff;
+}
+
+/* =========================================================
+   6. RESPONSIVE TABLET & MOBILE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .ttg-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ttg-bento-right-stack {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .ttg-squad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ttg-hero-wrapper {
+    padding: 8px 10px 0;
+  }
+
+  .ttg-hero-canvas {
+    border-radius: 24px;
+    padding: 36px 0 32px;
+  }
+
+  /* Di layar ponsel, curved stage dapat digeser horizontal dengan mulus */
+  .ttg-curved-stage {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 14px 20px 20px;
+    gap: 12px;
+    scrollbar-width: none;
+  }
+
+  .ttg-curved-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ttg-3d-card {
+    flex: 0 0 162px;
+    height: 204px;
+    scroll-snap-align: center;
+    transform: none !important;
+  }
+
+  .ttg-bento-grid,
+  .ttg-pillars-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ttg-bento-right-stack {
+    flex-direction: column;
+  }
+
+  .ttg-squad-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ttg-pillars-cta-buttons,
+  .ttg-portal-pill-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+/* =========================================================
+   COMPLEX AUTOPLAY VIDEO CARD DI DALAM LENGKUNGAN 3D
+   ========================================================= */
+.ttg-3d-profile-card.is-video-card {
+  background: #090c22;
+}
+
+.ttg-3d-video-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* Memastikan hover & klik kartu tetap mulus */
+}
+
+/* Skala iframe YouTube 16:9 agar menutup penuh kartu vertikal tanpa letterbox */
+.ttg-3d-youtube-embed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 245%;
+  height: 118%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+  filter: saturate(1.1) contrast(1.04);
+}
+
+.ttg-3d-video-glass-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    transparent 42%,
+    rgba(11, 15, 41, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.ttg-3d-top-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ttg-3d-top-badges .ttg-3d-role-pill {
+  margin-bottom: 0;
+}
+
+.ttg-3d-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(11, 15, 41, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ttg-3d-live-badge:hover {
+  background: #f43f5e;
+  transform: scale(1.06);
+}
+
+.ttg-3d-live-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fb7185;
+  box-shadow: 0 0 8px #fb7185;
+  animation: ttgPulseDot 1.4s ease-in-out infinite;
+}
+
+@keyframes ttgPulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+.ttg-3d-profile-meta {
+  display: flex;
+  flex-direction: column;
+}
+/* =========================================================
+   LINKEDIN INTERACTIVE PROFILE CARDS (TENTANG.CSS)
+   ========================================================= */
+.ttg-stack-avatar-btn {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.ttg-active-member-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ttg-mini-linkedin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ttg-mini-linkedin-pill:hover {
+  background: #004182;
+  transform: translateY(-1px);
+}
+
+/* Kartu Squad sebagai tautan LinkedIn utuh */
+.ttg-squad-linkedin-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    border-color 0.25s ease;
+}
+
+.ttg-squad-linkedin-link:hover {
+  transform: translateY(-6px);
+  border-color: rgba(10, 102, 194, 0.38);
+  box-shadow: 0 22px 42px -14px rgba(10, 102, 194, 0.2);
+}
+
+.ttg-squad-photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.ttg-squad-photo {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ttg-squad-linkedin-link:hover .ttg-squad-photo {
+  transform: scale(1.05);
+}
+
+/* Overlay kaca dengan tombol LinkedIn saat foto di-hover */
+.ttg-squad-linkedin-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 15, 38, 0) 35%,
+    rgba(6, 15, 38, 0.78) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.ttg-squad-linkedin-link:hover .ttg-squad-linkedin-hover,
+.ttg-squad-linkedin-link:focus-visible .ttg-squad-linkedin-hover {
+  opacity: 1;
+}
+
+.ttg-linkedin-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(10, 102, 194, 0.45);
+  transform: translateY(8px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ttg-squad-linkedin-link:hover .ttg-linkedin-cta-pill,
+.ttg-squad-linkedin-link:focus-visible .ttg-linkedin-cta-pill {
+  transform: translateY(0);
+}
+
+/* Baris judul nama + badge ikon LinkedIn di sebelah kanan */
+.ttg-squad-name-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ttg-squad-in-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(10, 102, 194, 0.1);
+  color: #0a66c2;
+  display: grid;
+  place-items: center;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.ttg-squad-linkedin-link:hover .ttg-squad-in-icon {
+  background: #0a66c2;
+  color: #ffffff;
+  transform: scale(1.06);
+}

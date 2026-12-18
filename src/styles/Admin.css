@@ -1,0 +1,3275 @@
+/* =========================================================
+   KOMDIGI ADMIN PORTAL — WHITE STUDIO FROSTED GLASS (FINAL)
+   Supabase Real-Time Sync, Incoming Order Alert & Job Manager
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --adm-font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --adm-navy: #041e54;
+  --adm-blue: #1952a8;
+  --adm-blue-bright: #1d5bbf;
+  --adm-gold: #f9c11c;
+  --adm-green: #0b8e36;
+  --adm-red: #dc2626;
+  --adm-text-main: #041e54;
+  --adm-text-body: #526075;
+  --adm-text-muted: #7b899c;
+}
+
+.adm-login-page,
+.adm-workspace {
+  font-family: var(--adm-font);
+  color: var(--adm-text-main);
+  box-sizing: border-box;
+}
+
+.adm-login-page *,
+.adm-workspace * {
+  box-sizing: border-box;
+}
+
+.adm-spectrum-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    #1e56b5 0%,
+    #e63935 35%,
+    #f9c11c 68%,
+    #0b8e36 100%
+  );
+}
+
+/* =========================================================
+   1. WHITE STUDIO FROSTED GLASS LOGIN SCREEN
+   ========================================================= */
+.adm-login-page {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 0%, #ffffff 0%, #f5f8ff 58%, #eef3fc 100%);
+  overflow: hidden;
+}
+
+.adm-login-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(4, 30, 84, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 30, 84, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.adm-glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  animation: admOrbFloat 11s ease-in-out infinite alternate;
+}
+
+.adm-orb-blue {
+  width: 340px;
+  height: 340px;
+  top: calc(50% - 240px);
+  left: calc(50% - 290px);
+  background: rgba(30, 86, 181, 0.22);
+}
+
+.adm-orb-gold {
+  width: 300px;
+  height: 300px;
+  bottom: calc(50% - 240px);
+  right: calc(50% - 270px);
+  background: rgba(249, 193, 28, 0.24);
+  animation-delay: -4s;
+}
+
+.adm-orb-green {
+  width: 240px;
+  height: 240px;
+  top: calc(50% + 40px);
+  left: calc(50% - 260px);
+  background: rgba(11, 142, 54, 0.14);
+  animation-delay: -7s;
+}
+
+@keyframes admOrbFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(18px, -16px) scale(1.07);
+  }
+}
+
+.adm-login-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+}
+
+.adm-login-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4.5vw, 40px);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 54px -14px rgba(4, 30, 84, 0.12),
+    0 4px 16px rgba(4, 30, 84, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.adm-card-glass-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.1) 42%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.adm-login-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.adm-login-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.adm-login-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(25, 82, 168, 0.16);
+  color: var(--adm-blue);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 2px 8px rgba(4, 30, 84, 0.04);
+}
+
+.adm-login-head {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 24px;
+}
+
+.adm-login-head h1 {
+  margin: 0 0 4px 0;
+  font-size: 1.54rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--adm-navy);
+}
+
+.adm-login-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--adm-text-body);
+}
+
+.adm-login-form {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--adm-navy);
+}
+
+.adm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adm-input-wrap > svg {
+  position: absolute;
+  left: 14px;
+  color: var(--adm-text-muted);
+  pointer-events: none;
+}
+
+.adm-input-wrap input {
+  width: 100%;
+  padding: 12px 42px 12px 40px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(4, 30, 84, 0.12);
+  font-family: var(--adm-font);
+  font-size: 0.88rem;
+  color: var(--adm-navy);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-input-wrap input:focus {
+  background: #ffffff;
+  border-color: var(--adm-blue);
+  box-shadow: 0 0 0 3.5px rgba(25, 82, 168, 0.12);
+}
+
+.adm-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--adm-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.adm-eye-btn:hover {
+  color: var(--adm-navy);
+}
+
+.adm-login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.adm-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--adm-text-body);
+  cursor: pointer;
+  user-select: none;
+}
+
+.adm-checkbox-label input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.adm-checkbox-custom {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(4, 30, 84, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.adm-checkbox-label input:checked + .adm-checkbox-custom {
+  background: var(--adm-blue);
+  border-color: var(--adm-blue);
+}
+
+.adm-checkbox-label input:checked + .adm-checkbox-custom::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-0.5px, -0.5px);
+}
+
+.adm-autofill-hint {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--adm-font);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--adm-blue);
+  cursor: pointer;
+}
+
+.adm-autofill-hint:hover {
+  text-decoration: underline;
+}
+
+.adm-login-error {
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  color: #b91c1c;
+  font-size: 0.79rem;
+  font-weight: 500;
+}
+
+.adm-login-submit {
+  margin-top: 4px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 13px;
+  border: none;
+  background: linear-gradient(135deg, #2161cc 0%, #0d3a8a 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(25, 82, 168, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.adm-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(25, 82, 168, 0.32);
+}
+
+.adm-login-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.adm-back-home-link {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: var(--adm-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.adm-back-home-link:hover {
+  color: var(--adm-navy);
+}
+
+/* =========================================================
+   2. ADMIN WORKSPACE DASHBOARD
+   ========================================================= */
+.adm-workspace {
+  position: relative;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+}
+
+.adm-ws-bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(4, 30, 84, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 30, 84, 0.026) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events: none;
+}
+
+.adm-ws-ambient-blur {
+  position: fixed;
+  top: -120px;
+  right: -80px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(25, 82, 168, 0.08) 0%,
+    rgba(249, 193, 28, 0.06) 50%,
+    transparent 75%
+  );
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(4, 30, 84, 0.08);
+}
+
+.adm-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 13px clamp(14px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adm-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.adm-topbar-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.adm-topbar-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+  line-height: 1.2;
+}
+
+.adm-topbar-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--adm-text-muted);
+}
+
+.adm-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-refresh-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: var(--adm-blue);
+  font-family: var(--adm-font);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-refresh-btn:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.adm-session-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(11, 142, 54, 0.09);
+  color: var(--adm-green);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.adm-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--adm-green);
+}
+
+.adm-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(4, 30, 84, 0.14);
+  color: var(--adm-navy);
+  font-family: var(--adm-font);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.adm-logout-btn:hover {
+  background: #fef2f2;
+  border-color: rgba(220, 38, 38, 0.3);
+  color: #dc2626;
+}
+
+.adm-main {
+  position: relative;
+  z-index: 2;
+  padding: clamp(18px, 3vw, 32px) clamp(14px, 3vw, 32px) 64px;
+}
+
+.adm-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   NOTIFIKASI ORDER MASUK SAAT ADMIN DIBUKA
+   ========================================================= */
+.adm-incoming-banner {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1.5px solid #93c5fd;
+  box-shadow: 0 10px 26px -10px rgba(25, 82, 168, 0.16);
+}
+
+.adm-incoming-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.adm-incoming-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.adm-incoming-pulse {
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--adm-blue-bright);
+  box-shadow: 0 0 0 4px rgba(29, 91, 191, 0.2);
+  flex-shrink: 0;
+}
+
+.adm-incoming-title-wrap strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+}
+
+.adm-incoming-title-wrap p {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--adm-text-body);
+}
+
+.adm-incoming-dismiss {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(4, 30, 84, 0.06);
+  color: var(--adm-navy);
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.adm-incoming-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adm-incoming-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: var(--adm-font);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.adm-incoming-chip:hover {
+  border-color: var(--adm-blue-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(4, 30, 84, 0.08);
+}
+
+.adm-chip-code {
+  font-weight: 700;
+  color: var(--adm-blue-bright);
+}
+
+.adm-chip-headline {
+  font-weight: 600;
+  color: var(--adm-navy);
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-chip-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.adm-chip-tag.is-new {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.adm-chip-tag.is-rev {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* KPI Grid */
+.adm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.adm-kpi-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 22px -12px rgba(4, 30, 84, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+}
+
+.adm-kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--adm-navy);
+}
+
+.adm-kpi-card.is-pending .adm-kpi-value {
+  color: #d97706;
+}
+
+.adm-kpi-card.is-progress .adm-kpi-value {
+  color: var(--adm-blue);
+}
+
+.adm-kpi-card.is-done .adm-kpi-value {
+  color: var(--adm-green);
+}
+
+/* Toolbar Filter */
+.adm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adm-filter-group {
+  display: inline-flex;
+  gap: 7px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.adm-pill-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: var(--adm-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--adm-navy);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.adm-pill-btn.is-active {
+  background: var(--adm-navy);
+  border-color: var(--adm-navy);
+  color: #ffffff;
+}
+
+.adm-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-select {
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: var(--adm-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--adm-navy);
+  outline: none;
+}
+
+.adm-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adm-search-box svg {
+  position: absolute;
+  left: 12px;
+  color: var(--adm-text-muted);
+}
+
+.adm-search-box input {
+  padding: 8px 14px 8px 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: var(--adm-font);
+  font-size: 0.78rem;
+  color: var(--adm-navy);
+  outline: none;
+  width: 220px;
+}
+
+/* Order Cards Grid */
+.adm-orders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.adm-order-card {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 26px -12px rgba(4, 30, 84, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.adm-order-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 16px 32px -12px rgba(4, 30, 84, 0.14);
+}
+
+.adm-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-order-inst {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--adm-blue-bright);
+}
+
+.adm-order-inst img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.adm-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adm-status-badge.is-pending {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.adm-status-badge.is-progress {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.adm-status-badge.is-review {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adm-status-badge.is-revision {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.adm-status-badge.is-done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.adm-order-service {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--adm-blue);
+  margin-bottom: 3px;
+}
+
+.adm-order-title {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #182234;
+}
+
+.adm-order-unit {
+  margin: 0 0 8px 0;
+  font-size: 0.8rem;
+  color: var(--adm-text-body);
+}
+
+.adm-order-pic-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.adm-order-footer {
+  padding-top: 11px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+}
+
+.adm-order-deadline {
+  color: var(--adm-text-muted);
+  font-weight: 500;
+}
+
+.adm-order-detail-link {
+  color: var(--adm-blue-bright);
+  font-weight: 700;
+}
+
+.adm-empty-box {
+  grid-column: 1 / -1;
+  padding: 42px 20px;
+  text-align: center;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  color: var(--adm-text-muted);
+  font-size: 0.86rem;
+}
+
+/* =========================================================
+   3. MODAL KELOLA PEKERJAAN (SESUAI REFERENSI GAMBAR)
+   ========================================================= */
+.adm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  animation: admFadeIn 0.2s ease;
+}
+
+.adm-modal-card {
+  position: relative;
+  overflow-y: auto;
+  max-height: 92dvh;
+  width: 100%;
+  max-width: 720px;
+  padding: clamp(20px, 3.2vw, 32px);
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 60px -12px rgba(4, 30, 84, 0.25);
+  animation: admPopUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adm-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.adm-modal-id {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--adm-blue-bright);
+  margin-bottom: 4px;
+}
+
+.adm-modal-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #182234;
+}
+
+.adm-modal-badge-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adm-rev-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.adm-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.adm-modal-close:hover {
+  background: #e2e8f0;
+}
+
+/* Ringkasan Info Box (Abu-abu Lembut Sesuai Referensi) */
+.adm-modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #f4f7fb;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+
+.adm-info-item span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.adm-info-item strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #182234;
+}
+
+.adm-materi-link {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--adm-blue-bright);
+  text-decoration: none;
+}
+
+.adm-materi-link:hover {
+  text-decoration: underline;
+}
+
+.adm-modal-notes {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.adm-modal-notes span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.adm-modal-notes p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.adm-modal-revision-alert {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.adm-modal-revision-alert span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #b91c1c;
+  margin-bottom: 4px;
+}
+
+.adm-modal-revision-alert pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--adm-font);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: #7f1d1d;
+}
+
+/* Form Kelola Pekerjaan */
+.adm-work-form {
+  padding-top: 6px;
+  margin-bottom: 20px;
+}
+
+.adm-work-heading {
+  margin: 0 0 14px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #182234;
+}
+
+.adm-work-row-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.adm-work-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.adm-work-row-2col .adm-work-field {
+  margin-bottom: 0;
+}
+
+.adm-work-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #182234;
+}
+
+.adm-req-tag {
+  font-weight: 600;
+  color: #dc2626;
+  font-size: 0.72rem;
+}
+
+.adm-opt-tag {
+  font-weight: 500;
+  color: #64748b;
+  font-size: 0.72rem;
+}
+
+.adm-work-field select,
+.adm-work-field input,
+.adm-work-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.85rem;
+  color: #182234;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-work-field select:focus,
+.adm-work-field input:focus,
+.adm-work-field textarea:focus {
+  border-color: var(--adm-blue-bright);
+  box-shadow: 0 0 0 3px rgba(29, 91, 191, 0.12);
+}
+
+.adm-form-error {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.adm-save-notif-btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--adm-blue-bright);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.adm-save-notif-btn:hover:not(:disabled) {
+  background: #16499c;
+}
+
+.adm-save-notif-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Riwayat Notifikasi */
+.adm-notif-history-box {
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  margin-bottom: 18px;
+}
+
+.adm-notif-history-box h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #182234;
+}
+
+.adm-notif-history-list {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--adm-font);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #475569;
+  background: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.adm-notif-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Footer Modal */
+.adm-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.adm-delete-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: #fef2f2;
+  color: #dc2626;
+  font-family: var(--adm-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adm-wa-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #0b8e36;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(11, 142, 54, 0.22);
+}
+
+/* Toast Notification */
+.adm-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--adm-navy);
+  color: #ffffff;
+  font-size: 0.79rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(4, 30, 84, 0.24);
+  animation: admPopUp 0.25s ease;
+}
+
+.adm-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--adm-gold);
+}
+
+@keyframes admFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes admPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .adm-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .adm-orders-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-session-badge {
+    display: none;
+  }
+
+  .adm-toolbar-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adm-select,
+  .adm-search-box,
+  .adm-search-box input {
+    width: 100%;
+  }
+
+  .adm-modal-info-grid,
+  .adm-work-row-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-save-notif-btn,
+  .adm-delete-btn,
+  .adm-wa-btn {
+    width: 100%;
+    text-align: center;
+  }
+}/* =========================================================
+   4. KOTAK ARSIP TERKUNCI & POP-UP LOADER SUKSES SIMPAN
+   ========================================================= */
+.adm-order-card.is-final-archived {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.adm-final-locked-box {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.adm-final-locked-head strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #166534;
+  margin-bottom: 2px;
+}
+
+.adm-final-locked-head p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #15803d;
+}
+
+.adm-final-link-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 9px;
+  background: #166534;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.adm-final-link-btn:hover {
+  background: #14532d;
+}
+
+/* Pop-Up Loader Overlay saat Simpan & Buat Notifikasi */
+.adm-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  padding: 16px;
+  background: rgba(6, 20, 48, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: admFadeIn 0.18s ease;
+}
+
+.adm-loader-popup {
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 24px 60px -10px rgba(4, 30, 84, 0.35);
+  animation: admPopUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adm-loader-popup h3 {
+  margin: 14px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #041e54;
+}
+
+.adm-loader-popup p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.adm-spinner-ring {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid #dbeafe;
+  border-top-color: #1d5bbf;
+  animation: admSpin 0.75s linear infinite;
+}
+
+.adm-success-circle {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  display: grid;
+  place-items: center;
+  animation: admPopUp 0.25s ease;
+}
+
+@keyframes admSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* =========================================================
+   5. QUICK LOGIN 3 AKUN TIM & MODE MASTER VIEW-ONLY
+   ========================================================= */
+.adm-quick-accounts {
+  padding-top: 6px;
+  border-top: 1px dashed rgba(4, 30, 84, 0.12);
+}
+
+.adm-quick-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+  margin-bottom: 8px;
+}
+
+.adm-quick-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.adm-quick-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(25, 82, 168, 0.18);
+  font-family: var(--adm-font);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.adm-quick-chip:hover {
+  background: #eff6ff;
+  border-color: var(--adm-blue-bright);
+  transform: translateY(-1px);
+}
+
+.adm-quick-chip strong {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+}
+
+.adm-quick-chip span {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--adm-blue);
+}
+
+.adm-session-badge.is-readonly-badge {
+  background: rgba(25, 82, 168, 0.1);
+  color: var(--adm-blue);
+}
+
+.adm-session-badge.is-readonly-badge .adm-live-dot {
+  background: var(--adm-blue);
+}
+
+.adm-master-notice {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+
+.adm-master-notice strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+  margin-bottom: 2px;
+}
+
+.adm-master-notice p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--adm-text-body);
+}
+
+.adm-scope-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--adm-navy);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.adm-readonly-monitor-box {
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.adm-readonly-head strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+  margin-bottom: 2px;
+}
+
+.adm-readonly-head p {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--adm-text-body);
+}
+
+.adm-readonly-footer-note {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+}
+/* =========================================================
+   6. FLOATING ACTION BUTTON (+) & CATATAN TUGAS KONTEN
+   ========================================================= */
+.adm-task-board {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px -12px rgba(4, 30, 84, 0.08);
+}
+
+.adm-task-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.adm-task-board-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--adm-navy);
+}
+
+.adm-task-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--adm-blue-bright);
+}
+
+.adm-task-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--adm-blue);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.adm-task-filter-pills {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.adm-task-fpill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-family: var(--adm-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.adm-task-fpill.is-active {
+  background: var(--adm-navy);
+  border-color: var(--adm-navy);
+  color: #ffffff;
+}
+
+.adm-task-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.adm-task-card {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.adm-task-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+}
+
+.adm-task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-task-assignee {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.adm-task-assignee.is-fatwa {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.adm-task-assignee.is-munesh {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.adm-task-assignee.is-both {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adm-task-due {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.adm-task-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.adm-task-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.adm-task-by {
+  font-size: 0.68rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.adm-task-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-task-drive-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #1d5bbf;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.adm-task-drive-btn:hover {
+  background: #16499c;
+}
+
+.adm-task-del-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.68rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.adm-task-empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* Tombol Bulat Melayang (Floating Action Button) */
+.adm-fab-add-task {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 45;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #2161cc 0%, #0d3a8a 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -6px rgba(25, 82, 168, 0.5);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.adm-fab-add-task:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 18px 36px -6px rgba(25, 82, 168, 0.6);
+}
+
+/* Pop-Up Tambah Tugas Ringkas */
+.adm-task-modal-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 60px -12px rgba(4, 30, 84, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: admPopUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adm-task-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adm-task-modal-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+}
+
+.adm-task-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-task-form-group label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+}
+
+.adm-task-form-group input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: var(--adm-font);
+  font-size: 0.84rem;
+  color: var(--adm-navy);
+  outline: none;
+}
+
+.adm-task-form-group input:focus {
+  background: #ffffff;
+  border-color: var(--adm-blue-bright);
+  box-shadow: 0 0 0 3px rgba(29, 91, 191, 0.12);
+}
+
+.adm-assignee-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.adm-assignee-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-family: var(--adm-font);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.adm-assignee-btn.is-active {
+  background: var(--adm-blue-bright);
+  border-color: var(--adm-blue-bright);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(29, 91, 191, 0.25);
+}
+
+.adm-task-submit-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #2161cc 0%, #0d3a8a 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(25, 82, 168, 0.28);
+}
+
+.adm-task-submit-btn:hover {
+  transform: translateY(-1px);
+}
+/* =========================================================
+   6. CONTENT PLAN & CONTENT PILLAR — REDESIGN BESAR & MODERN
+   ========================================================= */
+.adm-task-board {
+  margin-bottom: 24px;
+  padding: clamp(20px, 2.8vw, 28px);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(4, 30, 84, 0.1);
+  box-shadow:
+    0 18px 42px -18px rgba(4, 30, 84, 0.14),
+    0 4px 12px rgba(4, 30, 84, 0.04);
+}
+
+.adm-task-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.adm-task-board-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--adm-navy);
+}
+
+.adm-task-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.adm-task-count {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--adm-navy);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.adm-task-head-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-cp-pillar-filter {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--adm-navy);
+  font-family: var(--adm-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.adm-cp-pillar-filter:focus,
+.adm-cp-pillar-filter:hover {
+  border-color: var(--adm-blue-bright);
+  background: #ffffff;
+}
+
+.adm-task-filter-pills {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+
+.adm-task-fpill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: var(--adm-font);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.adm-task-fpill.is-active {
+  background: var(--adm-navy);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(4, 30, 84, 0.2);
+}
+
+/* GRID BESAR 2 KOLOM DI DESKTOP */
+.adm-task-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adm-task-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  border: 1.5px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 190px;
+  box-shadow: 0 10px 24px -14px rgba(4, 30, 84, 0.1);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease;
+}
+
+/* Garis aksen kiri modern */
+.adm-task-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #2563eb 0%, #7c3aed 100%);
+}
+
+.adm-task-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 20px 38px -16px rgba(4, 30, 84, 0.18);
+}
+
+.adm-task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-task-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-cp-type {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--adm-navy);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.adm-cp-pillar {
+  padding: 5px 13px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+  border: 1px solid #d8b4fe;
+  color: #6b21a8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.adm-task-due {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #dc2626;
+  white-space: nowrap;
+}
+
+.adm-task-title {
+  margin: 2px 0 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.adm-task-note {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #334155;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.adm-task-card-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-task-assignee {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.adm-task-assignee.is-fatwa {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.adm-task-assignee.is-munesh {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.adm-task-assignee.is-both {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adm-cp-status-select,
+.adm-cp-status-badge {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: var(--adm-font);
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  outline: none;
+  cursor: pointer;
+}
+
+.adm-cp-status-select.is-posted,
+.adm-cp-status-badge.is-posted {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+}
+
+.adm-cp-status-select.is-take,
+.adm-cp-status-badge.is-take {
+  background: #fef3c7;
+  border-color: #fbbf24;
+  color: #92400e;
+}
+
+.adm-cp-status-select.is-edit,
+.adm-cp-status-badge.is-edit {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  color: #1e40af;
+}
+
+.adm-task-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.adm-task-by {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.adm-task-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-task-drive-btn {
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2161cc 0%, #0d3a8a 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(25, 82, 168, 0.22);
+  transition: transform 0.18s ease;
+}
+
+.adm-task-drive-btn:hover {
+  transform: translateY(-1px);
+}
+
+.adm-task-del-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.18s ease;
+}
+
+.adm-task-del-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.adm-task-empty {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+/* =========================================================
+   7. FLOATING ACTION BUTTON (+) BESAR & POP-UP INPUT LUAS
+   ========================================================= */
+.adm-fab-add-task {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 45;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #0d3a8a 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 16px 34px -6px rgba(25, 82, 168, 0.52);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease;
+}
+
+.adm-fab-add-task:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 22px 42px -6px rgba(25, 82, 168, 0.65);
+}
+
+.adm-task-modal-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 540px;
+  padding: clamp(24px, 3.5vw, 32px);
+  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 28px 70px -12px rgba(4, 30, 84, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: admPopUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adm-task-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adm-task-modal-head h3 {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--adm-navy);
+}
+
+.adm-task-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.adm-task-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.adm-task-form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--adm-navy);
+}
+
+.adm-task-form-group input,
+.adm-task-form-group select,
+.adm-task-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: var(--adm-font);
+  font-size: 0.88rem;
+  color: var(--adm-navy);
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.adm-task-form-group input:focus,
+.adm-task-form-group select:focus,
+.adm-task-form-group textarea:focus {
+  background: #ffffff;
+  border-color: var(--adm-blue-bright);
+  box-shadow: 0 0 0 3.5px rgba(29, 91, 191, 0.14);
+}
+
+.adm-new-pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -4px;
+}
+
+.adm-new-pillar-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed #93c5fd;
+  background: #eff6ff;
+  font-family: var(--adm-font);
+  font-size: 0.84rem;
+  color: var(--adm-navy);
+  outline: none;
+}
+
+.adm-new-pillar-row input:focus {
+  background: #ffffff;
+  border-style: solid;
+  border-color: var(--adm-blue-bright);
+}
+
+.adm-add-pillar-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: var(--adm-navy);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+
+.adm-add-pillar-btn:hover {
+  background: var(--adm-blue-bright);
+}
+
+.adm-assignee-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.adm-assignee-btn {
+  padding: 11px 8px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-family: var(--adm-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.adm-assignee-btn.is-active {
+  background: var(--adm-blue-bright);
+  border-color: var(--adm-blue-bright);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(29, 91, 191, 0.28);
+}
+
+.adm-task-submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #0d3a8a 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(25, 82, 168, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.adm-task-submit-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE & TABLET
+   ========================================================= */
+@media (max-width: 860px) {
+  .adm-task-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .adm-task-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-fab-add-task {
+    width: 56px;
+    height: 56px;
+    right: 18px;
+    bottom: 20px;
+  }
+}
+/* =========================================================
+   CONTENT PLAN SHORTCUTS, POPUP ORDER BARU, TABLE & ERROR LOADER
+   ========================================================= */
+.adm-plan-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.adm-plan-shortcut-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-family: var(--adm-font);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -14px rgba(4, 30, 84, 0.14);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-plan-shortcut-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--adm-blue-bright);
+  box-shadow: 0 16px 32px -14px rgba(4, 30, 84, 0.22);
+}
+
+.adm-plan-shortcut-btn img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.adm-plan-shortcut-btn strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--adm-navy);
+}
+
+.adm-plan-shortcut-btn span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--adm-blue-bright);
+}
+
+/* Pop-up Notifikasi Order Baru */
+.adm-neworder-popup {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 370px;
+  padding: 28px 24px 22px;
+  border-radius: 24px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 28px 70px -12px rgba(4, 30, 84, 0.36);
+  animation: admPopUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adm-neworder-icon {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: var(--adm-blue-bright);
+  display: grid;
+  place-items: center;
+}
+
+.adm-neworder-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--adm-blue-bright);
+  animation: admPing 1.4s ease-out infinite;
+}
+
+@keyframes admPing {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.adm-neworder-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.adm-neworder-popup h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--adm-navy);
+}
+
+.adm-neworder-popup p {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  color: var(--adm-text-body);
+}
+
+.adm-neworder-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.adm-neworder-btn-sec {
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-family: var(--adm-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-neworder-btn-pri {
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #0d3a8a 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Error Loader Icon (Merah) */
+.adm-error-circle {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+  animation: admPopUp 0.25s ease;
+}
+
+/* Table Content Plan Univ & Yayasan */
+.adm-cp-back-btn {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--adm-navy);
+  font-family: var(--adm-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-cp-add-top-btn {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #0d3a8a 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.adm-cp-sheet-wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 16px 38px -18px rgba(4, 30, 84, 0.14);
+  overflow: hidden;
+}
+
+.adm-cp-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adm-cp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  min-width: 1120px;
+}
+
+.adm-cp-table thead th {
+  background: #041e54;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 11px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.adm-cp-table tbody td {
+  padding: 11px;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  vertical-align: top;
+  color: #1e293b;
+}
+
+.adm-cp-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.adm-cp-table td.is-center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.adm-cp-table td.is-bold {
+  font-weight: 700;
+  color: var(--adm-navy);
+}
+
+.adm-cp-table td.is-wrap {
+  min-width: 160px;
+  max-width: 220px;
+}
+
+.adm-cp-table td.is-caption {
+  min-width: 220px;
+  max-width: 300px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-size: 0.74rem;
+}
+
+.adm-cp-empty-cell {
+  text-align: center !important;
+  padding: 40px 16px !important;
+  color: #64748b !important;
+  font-size: 0.86rem;
+}
+
+.adm-cp-cell-type {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.adm-cp-cell-type.is-carousel {
+  background: #0284c7;
+}
+
+.adm-cp-cell-type.is-story {
+  background: #db2777;
+}
+
+.adm-cp-cell-pillar {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f3e8ff;
+  color: #6b21a8;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.adm-cp-grid-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.adm-cp-status-select.is-ideation,
+.adm-cp-status-badge.is-ideation {
+  background: #f3e8ff;
+  border-color: #d8b4fe;
+  color: #6b21a8;
+}
+
+.adm-cp-status-select.is-onprogress,
+.adm-cp-status-badge.is-onprogress {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.adm-cp-status-select.is-siappost,
+.adm-cp-status-badge.is-siappost {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.adm-cp-modal-card {
+  position: relative;
+  overflow-y: auto;
+  max-height: 92dvh;
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 28px 70px -12px rgba(4, 30, 84, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  animation: admPopUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+} 
+/* =========================================================
+   URGENT ORDERS, POP-UP SILANG (X) & TOMBOL MINTA URGENT
+   ========================================================= */
+.adm-plan-shortcut-btn.is-urgent-action {
+  border-color: #fca5a5;
+  background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+}
+
+.adm-plan-shortcut-btn.is-urgent-action:hover {
+  border-color: #dc2626;
+}
+
+.adm-urgent-shortcut-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fee2e2;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.adm-plan-shortcut-btn.is-urgent-action strong {
+  color: #b91c1c;
+}
+
+.adm-plan-shortcut-btn.is-urgent-action span {
+  color: #dc2626;
+}
+
+/* Board Tugas Urgent */
+.adm-urgent-board {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+  border: 2px solid #f87171;
+  box-shadow: 0 12px 30px -14px rgba(220, 38, 38, 0.28);
+}
+
+.adm-urgent-board-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #b91c1c;
+  letter-spacing: 0.03em;
+}
+
+.adm-urgent-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2);
+}
+
+.adm-urgent-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.adm-urgent-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #fca5a5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-urgent-card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.adm-urgent-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.adm-urgent-target {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.adm-urgent-from {
+  color: #64748b;
+}
+
+.adm-urgent-card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #7f1d1d;
+}
+
+.adm-urgent-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.adm-urgent-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #fecaca;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.adm-urgent-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-urgent-done-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Highlight Merah di Kartu List Order */
+.adm-order-card.is-urgent-order {
+  border: 2px solid #ef4444 !important;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 60%) !important;
+  box-shadow: 0 14px 28px -14px rgba(220, 38, 38, 0.3) !important;
+}
+
+.adm-incoming-chip.is-urgent-chip {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.adm-order-deadline.is-urgent-text {
+  color: #dc2626 !important;
+  font-weight: 800;
+}
+
+/* Pop-up Urgent & Tombol Silang (X) */
+.adm-popup-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.adm-popup-close-x:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.adm-neworder-popup.is-urgent-popup {
+  border: 2px solid #ef4444;
+}
+
+.adm-neworder-icon.is-urgent-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.adm-neworder-ping.is-urgent-ping {
+  border-color: #dc2626;
+}
+
+.adm-spectrum-line.is-urgent-line {
+  background: linear-gradient(90deg, #ef4444 0%, #b91c1c 100%);
+}
+
+.adm-urgent-submit-btn {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+/* =========================================================
+   FLOATING DOCK KANAN BAWAH — HIJAU (PLAN) & BIRU GRADASI (ORDER PIC)
+   ========================================================= */
+.adm-fab-dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.adm-fab-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--adm-font);
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.adm-fab-dock-btn:hover {
+  transform: translateY(-2px);
+}
+
+.adm-fab-dock-btn.is-green-plan {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  box-shadow: 0 12px 26px -8px rgba(4, 120, 87, 0.45);
+}
+
+.adm-fab-dock-btn.is-green-plan:hover {
+  box-shadow: 0 16px 32px -8px rgba(4, 120, 87, 0.58);
+}
+
+.adm-fab-dock-btn.is-blue-order {
+  background: linear-gradient(135deg, #2563eb 0%, #041e54 100%);
+  box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.45);
+}
+
+.adm-fab-dock-btn.is-blue-order:hover {
+  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.6);
+}
+
+.adm-blue-submit-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #041e54 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.adm-blue-submit-btn:hover {
+  opacity: 0.94;
+}
+
+/* Highlight Merah Elegan pada Kartu Order Urgent / Deadline Dekat */
+.adm-order-card.is-urgent-order {
+  border: 1.8px solid #ef4444 !important;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 55%) !important;
+  box-shadow: 0 14px 28px -12px rgba(220, 38, 38, 0.24) !important;
+}
+
+.adm-order-card.is-urgent-order .adm-order-title {
+  color: #991b1b;
+}
+
+.adm-order-card.is-urgent-order .adm-order-deadline {
+  color: #dc2626 !important;
+  font-weight: 800;
+}
+/* =========================================================
+   FLOATING BUTTON REPORT HARIAN & TABEL REPORT HARIAN
+   ========================================================= */
+.adm-fab-dock-btn.is-slate-report {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+  box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.45);
+}
+
+.adm-fab-dock-btn.is-slate-report:hover {
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.6);
+}
+
+.adm-rh-member-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.adm-rh-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  color: #ffffff;
+  font-family: var(--adm-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-rh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 980px;
+}
+
+.adm-rh-table thead th {
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.adm-rh-table thead th.th-tanggal,
+.adm-rh-table thead th.th-pic {
+  background: #0b57d0;
+}
+
+.adm-rh-table thead th.th-deskripsi {
+  background: #e67e22;
+}
+
+.adm-rh-table thead th.th-output {
+  background: #38761d;
+}
+
+.adm-rh-table thead th.th-status {
+  background: #674ea7;
+}
+
+.adm-rh-table thead th.th-ket {
+  background: #a64d79;
+}
+
+.adm-rh-table thead th.th-aksi {
+  background: #0f172a;
+}
+
+.adm-rh-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  vertical-align: top;
+  color: #1e293b;
+}
+
+.adm-rh-desc {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  min-width: 240px;
+}
+
+.adm-rh-output {
+  max-width: 240px;
+  word-break: break-all;
+}
+
+.adm-rh-ket {
+  min-width: 150px;
+}
+
+.adm-rh-status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.adm-rh-status-pill.is-onprogress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adm-rh-status-pill.is-revisi {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.adm-rh-status-pill.is-selesai {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.adm-rh-locked-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.adm-rh-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-rh-edit-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-rh-warning-note {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.74rem;
+}
