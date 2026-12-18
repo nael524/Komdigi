@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import '../styles/Dashboard.css'
-import logoUstb from '../logos/ST BHINNEKA.png'
+import logoUstb from '../Logos/ST Bhinneka.png'
 import logoYpsim from '../logos/yayasan.png'
 import komdigiLogo from '../Logos/KOMDIGI LOGO.png'
 import heroBgVideo from '../Logos/ruangan.mp4'

@@ -9,6 +9,7 @@ import ContentPlanYayasan from './ContentPlanYayasan'
 import ReportHarian from './ReportHarian'
 
 const STORAGE_AUTH_KEY = 'komdigi_admin_session_v4'
+const STORAGE_REPORT_LOCK_KEY = 'komdigi_daily_report_lock_v1'
 
 const ADMIN_ACCOUNTS = [
   {
@@ -78,6 +79,7 @@ const ADMIN_WORK_STATUSES = [
   'Dalam pengerjaan',
   'Revisi Diajukan',
   'Selesai',
+  'Ditolak',
 ]
 
 const PODCAST_WORK_STATUSES = [
@@ -87,6 +89,39 @@ const PODCAST_WORK_STATUSES = [
 ]
 
 const URGENT_TARGETS = ['Fatwa', 'Natanael', 'Munesh', 'Semua Tim']
+
+function getTodayDateKey() {
+  const now = new Date()
+  const y = now.getFullYear()
+  const m = String(now.getMonth() + 1).padStart(2, '0')
+  const d = String(now.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/**
+ * Mengecek apakah Report Harian sedang ditutup oleh Master (Dini).
+ * Jika ditutup pada tanggal hari ini, tetap tertutup sampai besok jam 07:00 pagi.
+ * Jika ditutup kemarin dan sekarang sudah >= jam 07:00 pagi, otomatis terbuka kembali.
+ */
+function checkReportLockState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_REPORT_LOCK_KEY)
+    if (!raw) return { locked: false, closedDate: null, closedBy: null }
+    const parsed = JSON.parse(raw)
+    if (!parsed?.locked || !parsed?.closedDate) {
+      return { locked: false, closedDate: null, closedBy: null }
+    }
+    const now = new Date()
+    const todayKey = getTodayDateKey()
+    if (parsed.closedDate < todayKey && now.getHours() >= 7) {
+      localStorage.removeItem(STORAGE_REPORT_LOCK_KEY)
+      return { locked: false, closedDate: null, closedBy: null }
+    }
+    return parsed
+  } catch {
+    return { locked: false, closedDate: null, closedBy: null }
+  }
+}
 
 function isPodcastOrder(order) {
   if (!order) return false
@@ -105,7 +140,8 @@ function isUrgentOrder(order) {
   if (
     order.is_approved ||
     order.status === 'Disetujui' ||
-    order.status === 'Akan Dilaksanakan'
+    order.status === 'Akan Dilaksanakan' ||
+    order.status === 'Ditolak'
   ) {
     return false
   }
@@ -168,11 +204,14 @@ function getStatusBadgeMeta(order) {
       return { label: 'Disetujui • Akan Dilaksanakan', className: 'is-done' }
     }
     if (order?.status === 'Ditolak') {
-      return { label: 'Ditolak / Reschedule', className: 'is-revision' }
+      return { label: 'Ditolak (Terkunci)', className: 'is-revision' }
     }
     return { label: 'Menunggu Persetujuan', className: 'is-pending' }
   }
 
+  if (order?.status === 'Ditolak') {
+    return { label: 'Ditolak (Terkunci)', className: 'is-revision' }
+  }
   if (order?.is_approved || order?.status === 'Disetujui') {
     return { label: 'Disetujui Customer (Final)', className: 'is-done' }
   }
@@ -226,14 +265,13 @@ export default function Admin({ onBackToHome }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [showIncomingBanner, setShowIncomingBanner] = useState(true)
 
-  // Pop-up otomatis saat Yoga / Leoni masuk admin
-  const [newOrderPopup, setNewOrderPopup] = useState(null)
-  const [hasShownLoginPopup, setHasShownLoginPopup] = useState(false)
+  // Status Kunci Report Harian (Master Dini tutup -> buka lagi otomatis jam 07:00 pagi)
+  const [reportLock, setReportLock] = useState(() => checkReportLockState())
 
   // Penugasan / Order Urgent Tim (Full Supabase Database)
   const [urgentTasks, setUrgentTasks] = useState([])
   const [showUrgentModal, setShowUrgentModal] = useState(false)
-  const [urgentPopup, setUrgentPopup] = useState(null)
+  const [selectedUrgentTask, setSelectedUrgentTask] = useState(null)
   const [urgentForm, setUrgentForm] = useState({
     title: '',
     target: 'Natanael',
@@ -263,11 +301,31 @@ export default function Admin({ onBackToHome }) {
     setTimeout(() => setToastMsg(null), 3000)
   }
 
-  const dismissUrgentPopup = () => {
-    if (urgentPopup) {
-      sessionStorage.setItem(`dismissed_urgent_${urgentPopup.id}`, '1')
+  // Periksa ulang jam 07:00 pagi setiap 1 menit
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setReportLock(checkReportLockState())
+    }, 60000)
+    return () => clearInterval(interval)
+  }, [])
+
+  const handleToggleReportLock = (shouldLock) => {
+    if (currentUser?.id !== 'dini') return
+    if (shouldLock) {
+      const next = {
+        locked: true,
+        closedDate: getTodayDateKey(),
+        closedBy: currentUser.displayName,
+        closedAt: new Date().toISOString(),
+      }
+      localStorage.setItem(STORAGE_REPORT_LOCK_KEY, JSON.stringify(next))
+      setReportLock(next)
+      triggerToast('Report harian ditutup. Terbuka kembali pukul 07:00 WIB besok.')
+    } else {
+      localStorage.removeItem(STORAGE_REPORT_LOCK_KEY)
+      setReportLock({ locked: false, closedDate: null, closedBy: null })
+      triggerToast('Report harian dibuka kembali.')
     }
-    setUrgentPopup(null)
   }
 
   const navigateHomeDashboard = () => {
@@ -317,45 +375,13 @@ export default function Admin({ onBackToHome }) {
         .order('created_at', { ascending: false })
 
       if (error) throw error
-      const list = data || []
-      setUrgentTasks(list)
-
-      const latestUnread = list.find(
-        (u) =>
-          !u.done &&
-          (u.target === 'Semua Tim' ||
-            u.target.toLowerCase() === currentUser.displayName.toLowerCase()) &&
-          !sessionStorage.getItem(`dismissed_urgent_${u.id}`)
-      )
-      if (latestUnread) {
-        setUrgentPopup(latestUnread)
-      }
+      setUrgentTasks(data || [])
     } catch {
       // silent
     }
   }, [currentUser])
 
-  // Pop-up otomatis saat Yoga / Leoni masuk admin jika ada order baru / deadline dekat
-  useEffect(() => {
-    if (!currentUser || !currentUser.canManage || hasShownLoginPopup) return
-    if (orders.length === 0) return
-
-    const urgentOrNew = orders.find(
-      (o) =>
-        isUrgentOrder(o) ||
-        (!o.is_approved &&
-          (!o.status ||
-            o.status === 'Order baru' ||
-            o.status === 'Menunggu Persetujuan'))
-    )
-
-    if (urgentOrNew) {
-      setNewOrderPopup(urgentOrNew)
-    }
-    setHasShownLoginPopup(true)
-  }, [currentUser, orders, hasShownLoginPopup])
-
-  // Realtime subscription: creative_orders + urgent_tasks
+  // Realtime subscription: creative_orders + urgent_tasks (tanpa pop-up mengganggu)
   useEffect(() => {
     if (!currentUser) return
     fetchOrdersFromDb()
@@ -378,16 +404,6 @@ export default function Admin({ onBackToHome }) {
 
           if (payload.eventType === 'INSERT') {
             setShowIncomingBanner(true)
-            const isUrgent = isUrgentOrder(payload.new)
-            const shouldPopup =
-              isUrgent ||
-              (currentUser.id === 'leoni' && portal === 'UNIV') ||
-              (currentUser.id === 'yoga' && portal === 'YPSIM') ||
-              currentUser.id === 'dini'
-
-            if (shouldPopup) {
-              setNewOrderPopup(payload.new)
-            }
           } else if (
             payload.eventType === 'UPDATE' &&
             payload.new?.status === 'Revisi Diajukan'
@@ -409,17 +425,8 @@ export default function Admin({ onBackToHome }) {
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'urgent_tasks' },
-        (payload) => {
+        () => {
           fetchUrgentTasksFromDb()
-          if (payload.eventType === 'INSERT') {
-            const u = payload.new
-            const isForMe =
-              u.target === 'Semua Tim' ||
-              u.target.toLowerCase() === currentUser.displayName.toLowerCase()
-            if (isForMe) {
-              setUrgentPopup(u)
-            }
-          }
         }
       )
       .subscribe()
@@ -431,7 +438,7 @@ export default function Admin({ onBackToHome }) {
   }, [currentUser, fetchOrdersFromDb, fetchUrgentTasksFromDb])
 
   /* =========================================================
-     AKSI ORDER PIC TIM / URGENT (SUPABASE)
+     AKSI ORDER PIC TIM / URGENT (SUPABASE + AUTO REPORT HARIAN)
      ========================================================= */
   const handleSendUrgent = async (e) => {
     e.preventDefault()
@@ -487,6 +494,7 @@ export default function Admin({ onBackToHome }) {
     const target = urgentTasks.find((u) => u.id === id)
     if (!target) return
     const nextDone = !target.done
+    const currentLock = checkReportLockState()
 
     try {
       const { data, error } = await supabase
@@ -502,8 +510,35 @@ export default function Admin({ onBackToHome }) {
 
       if (error) throw error
       setUrgentTasks((prev) => prev.map((u) => (u.id === id ? data : u)))
-      if (urgentPopup?.id === id) setUrgentPopup(null)
-      triggerToast('Status penugasan diperbarui di database')
+      if (selectedUrgentTask?.id === id) {
+        setSelectedUrgentTask(null)
+      }
+
+      // Otomatis masukkan ke Report Harian saat PIC Tim menyelesaikan tugas
+      if (nextDone) {
+        if (!currentLock.locked) {
+          try {
+            await supabase.from('daily_reports').insert({
+              report_date: getTodayDateKey(),
+              user_id: currentUser.id,
+              user_name: currentUser.displayName,
+              role_label: currentUser.roleLabel,
+              task_title: `[ORDER ${target.from_user}] ${target.title}`,
+              detail: target.note || `Selesai dikerjakan (Target: ${target.target})`,
+              status: 'Selesai',
+              portal_scope: target.portal || 'ALL',
+              created_at: new Date().toISOString(),
+            })
+            triggerToast('Tugas selesai & otomatis tercatat di Report Harian')
+          } catch {
+            triggerToast('Tugas selesai (cek koneksi Report Harian)')
+          }
+        } else {
+          triggerToast('Tugas selesai (Report Harian sudah ditutup Master)')
+        }
+      } else {
+        triggerToast('Status penugasan diperbarui')
+      }
     } catch (err) {
       triggerToast(err?.message || 'Gagal memperbarui status')
     }
@@ -519,6 +554,7 @@ export default function Admin({ onBackToHome }) {
 
       if (error) throw error
       setUrgentTasks((prev) => prev.filter((u) => u.id !== id))
+      if (selectedUrgentTask?.id === id) setSelectedUrgentTask(null)
       triggerToast('Penugasan dihapus dari database')
     } catch (err) {
       triggerToast(err?.message || 'Gagal menghapus penugasan')
@@ -575,12 +611,12 @@ export default function Admin({ onBackToHome }) {
 
       if (matchedAccount) {
         setCurrentUser(matchedAccount)
-        setHasShownLoginPopup(false)
         setActiveView('dashboard')
         setInstFilter('all')
         setStatusFilter('all')
         setSearchQuery('')
         setShowIncomingBanner(true)
+        setReportLock(checkReportLockState())
 
         if (rememberDevice) {
           localStorage.setItem(
@@ -603,13 +639,11 @@ export default function Admin({ onBackToHome }) {
   const handleLogout = () => {
     localStorage.removeItem(STORAGE_AUTH_KEY)
     setCurrentUser(null)
-    setHasShownLoginPopup(false)
     setActiveView('dashboard')
     setUsername('')
     setPassword('')
     setSelectedOrder(null)
-    setUrgentPopup(null)
-    setNewOrderPopup(null)
+    setSelectedUrgentTask(null)
     setOrders([])
     setUrgentTasks([])
     navigateHomeDashboard()
@@ -618,10 +652,13 @@ export default function Admin({ onBackToHome }) {
   const handleSaveJobProgress = async (e) => {
     e.preventDefault()
     if (!selectedOrder || !currentUser?.canManage) return
+
+    // Kunci permanen jika sudah disetujui atau ditolak
     if (
       selectedOrder.is_approved ||
       selectedOrder.status === 'Disetujui' ||
-      selectedOrder.status === 'Akan Dilaksanakan'
+      selectedOrder.status === 'Akan Dilaksanakan' ||
+      selectedOrder.status === 'Ditolak'
     ) {
       return
     }
@@ -656,8 +693,10 @@ export default function Admin({ onBackToHome }) {
         ? isPodcastApproved
           ? `Jadwal podcast disetujui oleh ${cleanPic}.`
           : formStatus === 'Ditolak'
-          ? `Jadwal podcast belum dapat disetujui (${cleanPic}).`
+          ? `Jadwal podcast ditolak oleh ${cleanPic}.`
           : `Pengajuan podcast ditinjau (${cleanPic}).`
+        : formStatus === 'Ditolak'
+        ? `Order ditolak oleh ${cleanPic}.`
         : formStatus === 'Selesai'
         ? `Desain selesai oleh ${cleanPic}.`
         : formStatus === 'Dalam pengerjaan'
@@ -698,10 +737,13 @@ export default function Admin({ onBackToHome }) {
 
       setFeedbackModal({
         phase: 'success',
-        title: 'Berhasil dikirim',
-        subtitle: isPodcastApproved
-          ? 'Jadwal podcast disetujui.'
-          : 'Status dan notifikasi diperbarui.',
+        title: formStatus === 'Ditolak' ? 'Order ditolak' : 'Berhasil dikirim',
+        subtitle:
+          formStatus === 'Ditolak'
+            ? 'Order terkunci dan tidak dapat diedit lagi.'
+            : isPodcastApproved
+            ? 'Jadwal podcast disetujui.'
+            : 'Status dan notifikasi diperbarui.',
       })
 
       setTimeout(() => {
@@ -768,6 +810,7 @@ export default function Admin({ onBackToHome }) {
       baru: orders.filter(
         (o) =>
           !o.is_approved &&
+          o.status !== 'Ditolak' &&
           (!o.status ||
             o.status === 'Order baru' ||
             o.status === 'Menunggu Persetujuan')
@@ -791,6 +834,7 @@ export default function Admin({ onBackToHome }) {
     return orders.filter(
       (o) =>
         !o.is_approved &&
+        o.status !== 'Ditolak' &&
         (!o.status ||
           o.status === 'Order baru' ||
           o.status === 'Menunggu Persetujuan' ||
@@ -958,6 +1002,10 @@ export default function Admin({ onBackToHome }) {
     return (
       <ReportHarian
         currentUser={currentUser}
+        isReportClosed={reportLock.locked}
+        closedDate={reportLock.closedDate}
+        canToggleClose={currentUser.id === 'dini'}
+        onToggleReportLock={handleToggleReportLock}
         onBack={() => setActiveView('dashboard')}
       />
     )
@@ -969,6 +1017,7 @@ export default function Admin({ onBackToHome }) {
       selectedOrder?.status === 'Disetujui' ||
       selectedOrder?.status === 'Akan Dilaksanakan'
   )
+  const isSelectedOrderRejected = selectedOrder?.status === 'Ditolak'
 
   /* =========================================================
      2. WORKSPACE DASHBOARD
@@ -1040,7 +1089,12 @@ export default function Admin({ onBackToHome }) {
                 {urgentTasks
                   .filter((u) => !u.done)
                   .map((urg) => (
-                    <article key={urg.id} className="adm-urgent-card">
+                    <article
+                      key={urg.id}
+                      className="adm-urgent-card"
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => setSelectedUrgentTask(urg)}
+                    >
                       <div className="adm-urgent-card-top">
                         <span className="adm-urgent-badge">URGENT</span>
                         <span className="adm-urgent-target">PIC: {urg.target}</span>
@@ -1050,7 +1104,10 @@ export default function Admin({ onBackToHome }) {
                       {urg.note && <p>{urg.note}</p>}
                       <div className="adm-urgent-card-foot">
                         <span>Deadline: {formatTanggalIndo(urg.deadline)}</span>
-                        <div className="adm-urgent-card-actions">
+                        <div
+                          className="adm-urgent-card-actions"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <button
                             type="button"
                             className="adm-urgent-done-btn"
@@ -1215,7 +1272,8 @@ export default function Admin({ onBackToHome }) {
                 const isFinalApproved = Boolean(
                   order.is_approved ||
                     order.status === 'Disetujui' ||
-                    order.status === 'Akan Dilaksanakan'
+                    order.status === 'Akan Dilaksanakan' ||
+                    order.status === 'Ditolak'
                 )
                 const jenisText = Array.isArray(order.jenis_order)
                   ? order.jenis_order.join(', ')
@@ -1265,7 +1323,9 @@ export default function Admin({ onBackToHome }) {
                         {formatTanggalIndo(order.deadline)}
                       </span>
                       <span className="adm-order-detail-link">
-                        {!currentUser.canManage ? 'Lihat' : 'Kelola'}
+                        {!currentUser.canManage || order.status === 'Ditolak'
+                          ? 'Lihat'
+                          : 'Kelola'}
                       </span>
                     </div>
                   </article>
@@ -1280,7 +1340,7 @@ export default function Admin({ onBackToHome }) {
         </div>
       </main>
 
-      {/* FLOATING DOCK KANAN BAWAH — REPORT HARIAN, CONTENT PLAN (HIJAU) & ORDER PIC (BIRU GRADASI) */}
+      {/* FLOATING DOCK KANAN BAWAH */}
       <div className="adm-fab-dock" aria-label="Aksi Cepat">
         <button
           type="button"
@@ -1293,7 +1353,15 @@ export default function Admin({ onBackToHome }) {
             <line x1="16" y1="13" x2="8" y2="13" />
             <line x1="16" y1="17" x2="8" y2="17" />
           </svg>
-          <span>{currentUser.id === 'dini' ? 'Unduh Report' : 'Report Harian'}</span>
+          <span>
+            {currentUser.id === 'dini'
+              ? reportLock.locked
+                ? 'Report (Tutup)'
+                : 'Unduh Report'
+              : reportLock.locked
+              ? 'Report (Tutup)'
+              : 'Report Harian'}
+          </span>
         </button>
 
         {currentUser.canManage ? (
@@ -1432,144 +1500,84 @@ export default function Admin({ onBackToHome }) {
         </div>
       )}
 
-      {/* POP-UP PENUGASAN URGENT (BISA DISILANG) */}
-      {urgentPopup && (
-        <div
-          className="adm-modal-backdrop"
-          role="alertdialog"
-          aria-modal="true"
-          onClick={dismissUrgentPopup}
-        >
-          <div
-            className="adm-neworder-popup is-urgent-popup"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="adm-popup-close-x"
-              onClick={dismissUrgentPopup}
-              aria-label="Tutup"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-
-            <div className="adm-neworder-icon is-urgent-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-            </div>
-
-            <span className="adm-urgent-badge">
-              URGENT • DARI {(urgentPopup.from_user || '').toUpperCase()}
-            </span>
-            <h3>{urgentPopup.title}</h3>
-            <p>
-              {urgentPopup.note ||
-                `Batas waktu: ${formatTanggalIndo(urgentPopup.deadline)}`}
-            </p>
-
-            <div className="adm-neworder-actions">
-              <button
-                type="button"
-                className="adm-neworder-btn-sec"
-                onClick={dismissUrgentPopup}
-              >
-                Tutup
-              </button>
-              <button
-                type="button"
-                className="adm-urgent-submit-btn"
-                onClick={() => handleToggleUrgentDone(urgentPopup.id)}
-              >
-                Tandai Selesai
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* POP-UP ORDER BARU / DEADLINE DEKAT (BISA DISILANG) */}
-      {newOrderPopup && (
+      {/* MODAL DETAIL ORDER PIC TIM (AGAR MUNESH, NATANAEL, FATWA BISA LIHAT ISI ORDERAN) */}
+      {selectedUrgentTask && (
         <div
           className="adm-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          onClick={() => setNewOrderPopup(null)}
+          onClick={() => setSelectedUrgentTask(null)}
         >
-          <div
-            className={`adm-neworder-popup ${
-              isUrgentOrder(newOrderPopup) ? 'is-urgent-popup' : ''
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="adm-popup-close-x"
-              onClick={() => setNewOrderPopup(null)}
-              aria-label="Tutup"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-
-            <div
-              className={`adm-neworder-icon ${
-                isUrgentOrder(newOrderPopup) ? 'is-urgent-icon' : ''
-              }`}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-              </svg>
+          <div className="adm-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="adm-spectrum-line" aria-hidden="true" />
+            <div className="adm-modal-header">
+              <div>
+                <span className="adm-modal-id">
+                  ORDER PIC TIM • {selectedUrgentTask.portal || 'ALL'}
+                </span>
+                <h2 className="adm-modal-title">{selectedUrgentTask.title}</h2>
+                <div className="adm-modal-badge-row">
+                  <span className="adm-urgent-badge">URGENT</span>
+                  <span className="adm-rev-pill">PIC: {selectedUrgentTask.target}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="adm-modal-close"
+                onClick={() => setSelectedUrgentTask(null)}
+                aria-label="Tutup detail"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
             </div>
 
-            <span
-              className={
-                isUrgentOrder(newOrderPopup) ? 'adm-urgent-badge' : 'adm-neworder-badge'
-              }
-            >
-              {isUrgentOrder(newOrderPopup)
-                ? 'DEADLINE DEKAT'
-                : newOrderPopup.portal_type === 'UNIV'
-                ? 'ORDER UNIV BARU'
-                : 'ORDER YPSIM BARU'}
-            </span>
-            <h3>{newOrderPopup.headline}</h3>
-            <p>
-              {newOrderPopup.order_code} • {newOrderPopup.nama} ({newOrderPopup.unit})
-              <br />
-              <strong>Deadline: {formatTanggalIndo(newOrderPopup.deadline)}</strong>
-            </p>
+            <div className="adm-modal-info-grid">
+              <div className="adm-info-item">
+                <span>Dari</span>
+                <strong>{selectedUrgentTask.from_user || '-'}</strong>
+              </div>
+              <div className="adm-info-item">
+                <span>Ditugaskan Ke</span>
+                <strong>{selectedUrgentTask.target || '-'}</strong>
+              </div>
+              <div className="adm-info-item">
+                <span>Deadline</span>
+                <strong>{formatTanggalIndo(selectedUrgentTask.deadline)}</strong>
+              </div>
+              <div className="adm-info-item">
+                <span>Status</span>
+                <strong>{selectedUrgentTask.done ? 'Selesai' : 'Menunggu'}</strong>
+              </div>
+            </div>
 
-            <div className="adm-neworder-actions">
+            <div className="adm-modal-notes">
+              <span>Isi Orderan / Brief</span>
+              <p>{selectedUrgentTask.note || 'Tidak ada catatan tambahan.'}</p>
+            </div>
+
+            <div className="adm-modal-footer">
+              {currentUser.canManage ? (
+                <button
+                  type="button"
+                  className="adm-delete-btn"
+                  onClick={() => handleDeleteUrgent(selectedUrgentTask.id)}
+                >
+                  Hapus
+                </button>
+              ) : (
+                <span className="adm-readonly-footer-note">
+                  Otomatis masuk Report Harian saat selesai
+                </span>
+              )}
               <button
                 type="button"
-                className="adm-neworder-btn-sec"
-                onClick={() => setNewOrderPopup(null)}
+                className="adm-urgent-done-btn"
+                onClick={() => handleToggleUrgentDone(selectedUrgentTask.id)}
               >
-                Tutup
-              </button>
-              <button
-                type="button"
-                className={
-                  isUrgentOrder(newOrderPopup)
-                    ? 'adm-urgent-submit-btn'
-                    : 'adm-neworder-btn-pri'
-                }
-                onClick={() => {
-                  const target = newOrderPopup
-                  setNewOrderPopup(null)
-                  handleOpenManageModal(target)
-                }}
-              >
-                Buka Order
+                {selectedUrgentTask.done ? 'Buka Kembali' : 'Tandai Selesai'}
               </button>
             </div>
           </div>
@@ -1705,6 +1713,13 @@ export default function Admin({ onBackToHome }) {
                   </a>
                 )}
               </div>
+            ) : isSelectedOrderRejected ? (
+              <div className="adm-final-locked-box">
+                <div className="adm-final-locked-head">
+                  <strong>Order Ditolak • Terkunci (Tidak Dapat Diedit)</strong>
+                  {selectedOrder.admin_note && <p>{selectedOrder.admin_note}</p>}
+                </div>
+              </div>
             ) : isSelectedOrderApprovedByCustomer ? (
               <div className="adm-final-locked-box">
                 <div className="adm-final-locked-head">
@@ -1798,7 +1813,7 @@ export default function Admin({ onBackToHome }) {
             )}
 
             <div className="adm-modal-footer">
-              {currentUser.canManage ? (
+              {currentUser.canManage && !isSelectedOrderRejected ? (
                 <button
                   type="button"
                   className="adm-delete-btn"
@@ -1807,7 +1822,9 @@ export default function Admin({ onBackToHome }) {
                   Hapus
                 </button>
               ) : (
-                <span className="adm-readonly-footer-note">View Only</span>
+                <span className="adm-readonly-footer-note">
+                  {isSelectedOrderRejected ? 'Terkunci' : 'View Only'}
+                </span>
               )}
 
               {selectedOrder.whatsapp && (
