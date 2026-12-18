@@ -1,14 +1,14 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import '../styles/Dashboard.css'
 import logoUstb from '../Logos/ST Bhinneka.png'
-import logoYpsim from '../logos/yayasan.png'
+import logoYpsim from '../logos/Yayasan.png'
 import komdigiLogo from '../Logos/KOMDIGI LOGO.png'
 import heroBgVideo from '../Logos/ruangan.mp4'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import kampusBgVideo from '../Logos/kampus.MOV'
 import univ from '../Logos/UNIV.MOV'
-import yayasan from '../Logos/Yayasan.MOV'
+import yayasan from '../Logos/YAYASAN.MOV'
 
 const RIBBON_STATS = [
   { num: '02', label: 'Portal Institusi', accent: '#1E56B5' },
