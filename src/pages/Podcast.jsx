@@ -5,15 +5,15 @@ import '../styles/Podcast.css'
 
 import fotoDprKomisiX from '../Foto/DPR RI Komisi X.JPG'
 import fotoFauzanAdziman from '../Foto/Dr. Mohammad Fauzan Adziman, S.T., M.Eng..JPG'
-import fotoLordJuju from '../Foto/Lord Juju (Penulis Buku).jpg'
+import fotoLordJuju from '../Foto/Lord Juju (Penulis Buku).JPG'
 import fotoFincheKosmanto from '../Foto/Finche Kosmanto, S.E., M.Psi.JPG'
 import fotoPakElkana from '../Foto/Pak Elkana Polygon.JPG'
-import fotoYcist from '../Foto/YCIST.jpg'
-import fotoRektorUstb from '../Foto/Rektor Universitas Satya Terra Bhinneka.jpg'
-import fotoPakSutarto from '../Foto/Pak Sutarto DPRD.jpg'
-import fotoBimoKusumo from '../Foto/Bimo Kusumo Voice People.jpg'
-import fotoAshokaFellow from '../Foto/Ashoka Fellow.jpg'
-import fotoManajemenHutan from '../Foto/Manajemen Hutan.jpg'
+import fotoYcist from '../Foto/YCIST.JPG'
+import fotoRektorUstb from '../Foto/Rektor Universitas Satya Terra Bhinneka.JPG'
+import fotoPakSutarto from '../Foto/Pak Sutarto DPRD.JPG'
+import fotoBimoKusumo from '../Foto/Bimo Kusumo Voice People.JPG'
+import fotoAshokaFellow from '../Foto/Ashoka Fellow.JPG'
+import fotoManajemenHutan from '../Foto/Manajemen Hutan.JPG'
 
 const PODCAST_EPISODES = [
   {
