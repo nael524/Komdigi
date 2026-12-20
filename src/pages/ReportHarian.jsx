@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import '../styles/Admin.css'
-import logoKomdigi from '../logos/KOMDIGI LOGO.png'
+import logoKomdigi from '../Logos/KOMDIGI LOGO.png'
 import { supabase } from '../lib/supabaseClient'
-
 const TEAM_MEMBERS = [
   { id: 'yoga', name: 'Yoga', role: 'PIC Yayasan' },
   { id: 'leoni', name: 'Leoni', role: 'PIC Universitas' },

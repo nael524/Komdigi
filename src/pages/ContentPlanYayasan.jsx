@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import '../styles/Admin.css'
-import logoYpsim from '../logos/Yayasan.png'
+import logoYpsim from '../Logos/Yayasan.png'
 import { supabase } from '../lib/supabaseClient'
 
 const PORTAL_TYPE = 'YPSIM'

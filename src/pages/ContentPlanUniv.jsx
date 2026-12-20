@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import '../styles/Admin.css'
-import logoUstb from '../logos/ST Bhinneka.png'
+import logoUstb from '../Logos/ST Bhinneka.png'
 import { supabase } from '../lib/supabaseClient'
 
 const PORTAL_TYPE = 'UNIV'
