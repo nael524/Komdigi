@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import komdigiLogo from '../Logos/KOMDIGI LOGO.png'
-import logoYpsim from '../logos/yayasan.png'
-import logoUstb from '../logos/ST BHINNEKA.png'
+import logoYpsim from '../Logos/Yayasan.png'
+import logoUstb from '../Logos/ST Bhinneka.png'
 import '../styles/Header.css'
 
 const NAV_ITEMS = [

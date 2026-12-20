@@ -3,9 +3,9 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { supabase } from '../lib/supabaseClient'
 import { kirimNotifGmailOrder } from '../lib/emailNotifier'
-import logoUstb from '../logos/ST Bhinneka.png'
-import logoYpsim from '../logos/Yayasan.png'
-import logoKomdigi from '../logos/KOMDIGI LOGO.png'
+import logoUstb from '../Logos/ST Bhinneka.png'
+import logoYpsim from '../Logos/Yayasan.png'
+import logoKomdigi from '../Logos/KOMDIGI LOGO.png'
 import '../styles/PengajuanPodcast.css'
 
 const FORMAT_SESI_OPTIONS = [
