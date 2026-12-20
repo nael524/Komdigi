@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import '../styles/Dashboard.css'
 import logoUstb from '../Logos/ST Bhinneka.png'
-import logoYpsim from '../logos/Yayasan.png'
+import logoYpsim from '../Logos/Yayasan.png'
 import komdigiLogo from '../Logos/KOMDIGI LOGO.png'
 import heroBgVideo from '../Logos/ruangan.mp4'
 import Header from '../components/Header'
